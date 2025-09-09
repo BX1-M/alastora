@@ -1,0 +1,379 @@
+/* style.css */
+:root {
+    --neon-primary: #00f7ff;
+    --neon-secondary: #ff00ff;
+    --neon-accent: #00ff9d;
+    --dark-space: #0a0a1a;
+    --darker-space: #050510;
+    --cyber-text: #ffffff;
+    --cyber-glow: 0 0 10px var(--neon-primary), 0 0 20px var(--neon-primary), 0 0 30px var(--neon-primary);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', monospace;
+}
+
+body {
+    background: var(--dark-space);
+    color: var(--cyber-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* شبكة الخلفية الثلاثية الأبعاد */
+.grid-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px;
+    z-index: -1;
+}
+
+.grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: 
+        linear-gradient(rgba(0, 247, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 247, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: translateX(-25%) translateY(-25%) rotateX(60deg);
+    animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+    0% { transform: translateX(-25%) translateY(-25%) rotateX(60deg); }
+    100% { transform: translateX(-25%) translateY(-25%) rotateX(60deg) translateY(50px); }
+}
+
+/* الواجهة الرئيسية */
+.main-interface {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+}
+
+/* الهولوغرام */
+.hologram-container {
+    width: 300px;
+    height: 300px;
+    position: relative;
+    margin-bottom: 40px;
+    perspective: 1000px;
+}
+
+.hologram {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: hologram-rotate 15s infinite linear;
+}
+
+.hologram-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 247, 255, 0.1);
+    border: 2px solid var(--neon-primary);
+    box-shadow: var(--cyber-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hologram-face::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: conic-gradient(transparent, transparent, transparent, var(--neon-primary));
+    animation: hologram-border 4s linear infinite;
+}
+
+.hologram-face img {
+    width: 70%;
+    height: auto;
+    z-index: 1;
+    filter: drop-shadow(0 0 10px var(--neon-primary));
+}
+
+.hologram-face:nth-child(1) { transform: rotateY(0deg) translateZ(150px); }
+.hologram-face:nth-child(2) { transform: rotateY(90deg) translateZ(150px); }
+.hologram-face:nth-child(3) { transform: rotateY(180deg) translateZ(150px); }
+.hologram-face:nth-child(4) { transform: rotateY(270deg) translateZ(150px); }
+.hologram-face:nth-child(5) { transform: rotateX(90deg) translateZ(150px); }
+.hologram-face:nth-child(6) { transform: rotateX(270deg) translateZ(150px); }
+
+@keyframes hologram-rotate {
+    0% { transform: rotateY(0) rotateX(10deg); }
+    100% { transform: rotateY(360deg) rotateX(10deg); }
+}
+
+@keyframes hologram-border {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* واجهة البيانات */
+.data-interface {
+    background: rgba(10, 10, 26, 0.7);
+    border: 1px solid var(--neon-primary);
+    box-shadow: var(--cyber-glow);
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 500px;
+    backdrop-filter: blur(5px);
+}
+
+.welcome-message {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.welcome-message h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow: var(--cyber-glow);
+    color: var(--neon-primary);
+}
+
+.welcome-message p {
+    color: var(--neon-accent);
+    font-size: 1.1rem;
+}
+
+.scan-line {
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--neon-primary), transparent);
+    bottom: -10px;
+    left: 0;
+    animation: scan 2s linear infinite;
+}
+
+@keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.input-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--neon-secondary);
+    font-size: 1.1rem;
+}
+
+.neuro-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--neon-primary);
+    border-radius: 8px;
+    color: var(--cyber-text);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(0, 247, 255, 0.2);
+}
+
+.neuro-input:focus {
+    outline: none;
+    box-shadow: inset 0 0 15px rgba(0, 247, 255, 0.4), 0 0 15px rgba(0, 247, 255, 0.4);
+}
+
+.hud-select {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--neon-primary);
+    border-radius: 8px;
+    color: var(--cyber-text);
+    font-size: 1.1rem;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300f7ff'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 15px center;
+    background-size: 16px;
+    padding-right: 15px;
+    box-shadow: inset 0 0 10px rgba(0, 247, 255, 0.2);
+}
+
+.hud-select:focus {
+    outline: none;
+    box-shadow: inset 0 0 15px rgba(0, 247, 255, 0.4), 0 0 15px rgba(0, 247, 255, 0.4);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(45deg, var(--neon-primary), var(--neon-secondary));
+    border: none;
+    border-radius: 8px;
+    color: var(--dark-space);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 247, 255, 0.7);
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+
+.submit-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transform: rotate(45deg);
+    animation: btn-shine 2s infinite;
+}
+
+@keyframes btn-shine {
+    0% { transform: translateX(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.contact-info {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 247, 255, 0.3);
+}
+
+.contact-info h3 {
+    color: var(--neon-accent);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.contact-numbers {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-number {
+    padding: 10px 20px;
+    background: rgba(0, 247, 255, 0.1);
+    border: 1px solid var(--neon-accent);
+    border-radius: 6px;
+    color: var(--neon-accent);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+}
+
+.contact-number:hover {
+    background: rgba(0, 255, 157, 0.2);
+    box-shadow: 0 0 15px rgba(0, 255, 157, 0.4);
+    transform: translateY(-2px);
+}
+
+/* الجسيمات العائمة */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--neon-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--neon-primary), 0 0 20px var(--neon-primary);
+    animation: float 10s infinite linear;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(100vw) rotate(360deg); opacity: 0; }
+}
+
+/* أزرار إضافية */
+.cards-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(45deg, var(--neon-accent), var(--neon-primary));
+    border: none;
+    border-radius: 8px;
+    color: var(--dark-space);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+    text-align: center;
+    display: block;
+    text-decoration: none;
+}
+
+.cards-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 255, 157, 0.7);
+}
+
+/* التكيف مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .hologram-container {
+        width: 200px;
+        height: 200px;
+    }
+    
+    .hologram-face:nth-child(1) { transform: rotateY(0deg) translateZ(100px); }
+    .hologram-face:nth-child(2) { transform: rotateY(90deg) translateZ(100px); }
+    .hologram-face:nth-child(3) { transform: rotateY(180deg) translateZ(100px); }
+    .hologram-face:nth-child(4) { transform: rotateY(270deg) translateZ(100px); }
+    .hologram-face:nth-child(5) { transform: rotateX(90deg) translateZ(100px); }
+    .hologram-face:nth-child(6) { transform: rotateX(270deg) translateZ(100px); }
+    
+    .data-interface {
+        padding: 20px;
+    }
+    
+    .welcome-message h1 {
+        font-size: 1.8rem;
+    }
+}
